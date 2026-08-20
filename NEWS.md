@@ -15,13 +15,12 @@ This is the first release since v2.1.1 and is the release that returns safetyGra
 - App-level settings support, and `launchBrowser` handling, in `safetyGraphicsApp()`.
 - Chart modules refactored to simplify the reactive flow, with chart event listeners added to the widgets.
 - `generateMappingList()` now works with `tbl_df`-classed data frames.
-- Stray `print()` calls removed from the app.
 - Utility source files renamed with a `util-` prefix.
 
 ## Packaging changes for the CRAN resubmission
 
 - `safetyProfile` has been removed from `Suggests`. It is not on CRAN and never has been, so declaring it made the package uncheckable by CRAN. The patient profile tab still works exactly as before for anyone who has installed and loaded `safetyProfile`; it is now reached through `getExportedValue()` behind the same `isNamespaceLoaded()` guard the other optional packages use. Install it with `remotes::install_github("SafetyGraphics/safetyProfile")`.
-- `cli` added to `Imports`. `cli::cli_alert_info()` was already being called by the profile tab without being declared anywhere.
+- `cli` added to `Imports`. `cli::cli_alert_info()` was already being called in `safetyGraphicsServer()` without being declared anywhere.
 - `LazyData: true` removed. The package has no `data/` directory, so the field was inert.
 - The `config` argument is now documented for `homeTab()`, `safetyGraphicsServer()` and `safetyGraphicsUI()`.
 - The `getChartStatus()` example has been fixed. It called `map()`, `distinct()`, `filter()` and others without qualifying them, so it failed whenever it was run outside an interactive session with the tidyverse attached.
