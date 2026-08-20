@@ -19,13 +19,14 @@ This is the first release since v2.1.1 and is the release that returns safetyGra
 
 ## Packaging changes for the CRAN resubmission
 
-- `safetyProfile` has been removed from `Suggests`. It is not on CRAN and never has been, so declaring it made the package uncheckable by CRAN. The patient profile tab still works exactly as before for anyone who has installed and loaded `safetyProfile`; it is now reached through `getExportedValue()` behind the same `isNamespaceLoaded()` guard the other optional packages use. Install it with `remotes::install_github("SafetyGraphics/safetyProfile")`.
+- `safetyProfile` has been removed from `Suggests`. It is not on CRAN and never has been, so declaring it made the package uncheckable by CRAN. The patient profile tab is unaffected for anyone who has `safetyProfile` installed; it is now reached through `getExportedValue()`, which loads and resolves exactly as `safetyProfile::` did. Install it with `remotes::install_github("SafetyGraphics/safetyProfile")`.
+- `profileTabUI()` no longer fails when the `safetyProfile` namespace is loaded but not attached. It previously called `profile_ui()` unqualified, which is only resolvable off the search path, so `loadNamespace("safetyProfile")` without `library()` produced "could not find function".
 - `cli` added to `Imports`. `cli::cli_alert_info()` was already being called in `safetyGraphicsServer()` without being declared anywhere.
 - `LazyData: true` removed. The package has no `data/` directory, so the field was inert.
 - The `config` argument is now documented for `homeTab()`, `safetyGraphicsServer()` and `safetyGraphicsUI()`.
 - The `getChartStatus()` example has been fixed. It called `map()`, `distinct()`, `filter()` and others without qualifying them, so it failed whenever it was run outside an interactive session with the tidyverse attached.
 - `NAMESPACE` regenerated. The checked-in copy had drifted from the roxygen comments: it imported `set_names` from `purrr` rather than `rlang`, and `map_lgl` rather than `imap`.
-- Nine external links in the Technical FAQ vignette updated to the addresses they now redirect to.
+- Ten external links in the Technical FAQ vignette updated. Nine now point at the addresses they were redirecting to; the tenth, a d-wise article that no longer exists, points at its Internet Archive snapshot so the citation still resolves to what was cited.
 - `chartsNavUI()` now documents its return value. It was the only function added since the 2.1.1 CRAN release without one; the 32 remaining undocumented return values all shipped in 2.1.1 and are left for a separate pass.
 
 # safetyGraphics v2.1.1

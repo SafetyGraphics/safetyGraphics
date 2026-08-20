@@ -3,11 +3,11 @@
 #' @description
 #' Renders the UI for the patient profile module supplied by the `safetyProfile`
 #' package. `safetyProfile` is an optional add-on that is not distributed on
-#' CRAN; when it is not loaded, this function returns `NULL` and the profile
-#' tab is simply absent from the application.
+#' CRAN; when its namespace is not loaded, this function returns `NULL` and the
+#' profile tab is simply absent from the application.
 #'
 #' Install it with `remotes::install_github("SafetyGraphics/safetyProfile")`,
-#' then attach it with `library(safetyProfile)` before starting the app.
+#' then load it with `library(safetyProfile)` before starting the app.
 #'
 #' @param id module id
 #'
@@ -33,20 +33,24 @@ profileTabUI <- function(id){
 #'
 #' @description
 #' Starts the patient profile module supplied by the `safetyProfile` package.
-#' `safetyProfile` is an optional add-on that is not distributed on CRAN; when
-#' it is not loaded this function returns `NULL` without starting a module,
-#' matching `profileTabUI()`, which renders nothing in that case.
+#' `safetyProfile` is an optional add-on that is not distributed on CRAN.
 #'
-#' Install it with `remotes::install_github("SafetyGraphics/safetyProfile")`,
-#' then attach it with `library(safetyProfile)` before starting the app.
+#' Install it with `remotes::install_github("SafetyGraphics/safetyProfile")`.
+#'
+#' @details
+#' This function requires `safetyProfile` and raises an error if it is not
+#' installed, exactly as calling `safetyProfile::profile_server()` directly
+#' would. `safetyGraphicsServer()` only reaches it when the namespace is
+#' loaded, so the application never hits that error. It is reached through
+#' `getExportedValue()` rather than `::` so that a package CRAN cannot see is
+#' not written into safetyGraphics as a hard reference.
 #'
 #' @param input Shiny input object
 #' @param output  Shiny output object
 #' @param session Shiny session object
 #' @param params reactive containing mapping and data
 #'
-#' @return A reactive containing the currently selected participant id, or
-#'   `NULL` when `safetyProfile` is not loaded.
+#' @return A reactive containing the currently selected participant id.
 #'
 #' @import datamods
 #' @importFrom shinyjs show hide
@@ -55,10 +59,6 @@ profileTabUI <- function(id){
 #' @export
 
 profileTab <- function(input, output, session, params) {
-    if (!has_safety_profile()) {
-        return(NULL)
-    }
-
     profile_server <- getExportedValue("safetyProfile", "profile_server")
 
     id <- profile_server(
@@ -88,8 +88,8 @@ profileTab <- function(input, output, session, params) {
 #'
 #' @description
 #' `safetyProfile` supplies the patient profile module. It is not distributed on
-#' CRAN, so safetyGraphics treats it as strictly optional and every use of it is
-#' routed through this check.
+#' CRAN, so safetyGraphics treats it as strictly optional and gates the profile
+#' tab's UI on this check.
 #'
 #' Matches the test used for the other optional packages in this application
 #' (`listviewer`, `shinybusy`, `shinyWidgets`): the feature appears once the

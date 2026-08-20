@@ -100,7 +100,7 @@ Just like the discussion regarding [Validation and Quality Control](#validation-
 
 ## Q: How can the safetyGraphics app be shared? 
 
-**A**: The safetyGraphics app can be shared using [standard shiny methodology](https://shiny.rstudio.com/tutorial/written-tutorial/lesson7/). More details for specific use cases are given in the next few questions. Charts created by safetyGraphics can also be exported and re-used. Charts created with [htmlwidgets](https://www.htmlwidgets.org/) are especially flexible and can be used in many contexts  - including in web applications outside of R. 
+**A**: The safetyGraphics app can be shared using [standard shiny methodology](https://shiny.posit.co/r/getstarted/shiny-basics/lesson7/). More details for specific use cases are given in the next few questions. Charts created by safetyGraphics can also be exported and re-used. Charts created with [htmlwidgets](https://www.htmlwidgets.org/) are especially flexible and can be used in many contexts  - including in web applications outside of R. 
 
 ## Q: Do you recommend deploying the app to a dedicated server for internal usage?
 

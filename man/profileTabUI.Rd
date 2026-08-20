@@ -16,9 +16,9 @@ The profile module UI when \code{safetyProfile} is available, otherwise
 \description{
 Renders the UI for the patient profile module supplied by the \code{safetyProfile}
 package. \code{safetyProfile} is an optional add-on that is not distributed on
-CRAN; when it is not loaded, this function returns \code{NULL} and the profile
-tab is simply absent from the application.
+CRAN; when its namespace is not loaded, this function returns \code{NULL} and the
+profile tab is simply absent from the application.
 
 Install it with \code{remotes::install_github("SafetyGraphics/safetyProfile")},
-then attach it with \code{library(safetyProfile)} before starting the app.
+then load it with \code{library(safetyProfile)} before starting the app.
 }

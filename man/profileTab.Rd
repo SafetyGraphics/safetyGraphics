@@ -16,15 +16,19 @@ profileTab(input, output, session, params)
 \item{params}{reactive containing mapping and data}
 }
 \value{
-A reactive containing the currently selected participant id, or
-\code{NULL} when \code{safetyProfile} is not loaded.
+A reactive containing the currently selected participant id.
 }
 \description{
 Starts the patient profile module supplied by the \code{safetyProfile} package.
-\code{safetyProfile} is an optional add-on that is not distributed on CRAN; when
-it is not loaded this function returns \code{NULL} without starting a module,
-matching \code{profileTabUI()}, which renders nothing in that case.
+\code{safetyProfile} is an optional add-on that is not distributed on CRAN.
 
-Install it with \code{remotes::install_github("SafetyGraphics/safetyProfile")},
-then attach it with \code{library(safetyProfile)} before starting the app.
+Install it with \code{remotes::install_github("SafetyGraphics/safetyProfile")}.
+}
+\details{
+This function requires \code{safetyProfile} and raises an error if it is not
+installed, exactly as calling \code{safetyProfile::profile_server()} directly
+would. \code{safetyGraphicsServer()} only reaches it when the namespace is
+loaded, so the application never hits that error. It is reached through
+\code{getExportedValue()} rather than \code{::} so that a package CRAN cannot see is
+not written into safetyGraphics as a hard reference.
 }
