@@ -1,3 +1,33 @@
+# safetyGraphics v2.2.0 (Upcoming)
+
+This is the first release since v2.1.1 and is the release that returns safetyGraphics to CRAN.
+
+## Back on CRAN
+
+- safetyGraphics was archived from CRAN on 2026-03-25 with the notice "requires archived package 'Tendril'". It never used `Tendril` itself; it was archived because it imports safetyCharts, which did.
+- safetyCharts v0.5.0 removes `Tendril`, so no code change was needed here for the archival itself. The changes below are what the resubmission required.
+- The version had to move off 2.1.1. CRAN will not accept a version equal to one already in the archive, and 2.1.1 is the version that was archived. Everything listed under "New since the v2.1.1 CRAN release" has been sitting unreleased under that same number.
+
+## New since the v2.1.1 CRAN release
+
+- Optional patient profile tab, backed by the `safetyProfile` package. Clicking a participant id in the header opens the profile; the tab is hidden when `safetyProfile` is not loaded.
+- New chart status framework. `getChartStatus()` reports whether a chart has every data mapping it needs, and the charts navigation shows that status in the UI.
+- App-level settings support, and `launchBrowser` handling, in `safetyGraphicsApp()`.
+- Chart modules refactored to simplify the reactive flow, with chart event listeners added to the widgets.
+- `generateMappingList()` now works with `tbl_df`-classed data frames.
+- Stray `print()` calls removed from the app.
+- Utility source files renamed with a `util-` prefix.
+
+## Packaging changes for the CRAN resubmission
+
+- `safetyProfile` has been removed from `Suggests`. It is not on CRAN and never has been, so declaring it made the package uncheckable by CRAN. The patient profile tab still works exactly as before for anyone who has installed and loaded `safetyProfile`; it is now reached through `getExportedValue()` behind the same `isNamespaceLoaded()` guard the other optional packages use. Install it with `remotes::install_github("SafetyGraphics/safetyProfile")`.
+- `cli` added to `Imports`. `cli::cli_alert_info()` was already being called by the profile tab without being declared anywhere.
+- `LazyData: true` removed. The package has no `data/` directory, so the field was inert.
+- The `config` argument is now documented for `homeTab()`, `safetyGraphicsServer()` and `safetyGraphicsUI()`.
+- The `getChartStatus()` example has been fixed. It called `map()`, `distinct()`, `filter()` and others without qualifying them, so it failed whenever it was run outside an interactive session with the tidyverse attached.
+- `NAMESPACE` regenerated. The checked-in copy had drifted from the roxygen comments: it imported `set_names` from `purrr` rather than `rlang`, and `map_lgl` rather than `imap`.
+- Nine external links in the Technical FAQ vignette updated to the addresses they now redirect to.
+
 # safetyGraphics v2.1.1
 
 Resolves a bug that was causing unexpected data filters on initial load. 

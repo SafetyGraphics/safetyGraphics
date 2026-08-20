@@ -2,7 +2,7 @@
 % Please edit documentation in R/mod_profileTab.R
 \name{profileTab}
 \alias{profileTab}
-\title{Server for the patient profile in safetyProfile::profile_server}
+\title{Server for the optional patient profile module}
 \usage{
 profileTab(input, output, session, params)
 }
@@ -14,12 +14,17 @@ profileTab(input, output, session, params)
 \item{session}{Shiny session object}
 
 \item{params}{reactive containing mapping and data}
-
-\item{current_id}{reactive containing currently selected participant}
 }
 \value{
-current_id
+A reactive containing the currently selected participant id, or
+\code{NULL} when \code{safetyProfile} is not loaded.
 }
 \description{
-Server for the patient profile in safetyProfile::profile_server
+Starts the patient profile module supplied by the \code{safetyProfile} package.
+\code{safetyProfile} is an optional add-on that is not distributed on CRAN; when
+it is not loaded this function returns \code{NULL} without starting a module,
+matching \code{profileTabUI()}, which renders nothing in that case.
+
+Install it with \code{remotes::install_github("SafetyGraphics/safetyProfile")},
+then attach it with \code{library(safetyProfile)} before starting the app.
 }

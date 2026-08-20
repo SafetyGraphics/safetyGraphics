@@ -15,53 +15,47 @@
 #'
 #' @examples
 #' sample_chart <- list(
-#'     domains=c("aes","dm"),
-#'     dataSpec=list(
-#'         aes=c("id_col","custom_col"),
-#'         dm=c("id_col","test_col")
+#'     domains = c("aes", "dm"),
+#'     dataSpec = list(
+#'         aes = c("id_col", "custom_col"),
+#'         dm = c("id_col", "test_col")
 #'     )
 #' )
-#' 
+#'
 #' sample_mapping <- data.frame(
-#'     domain=c("aes","aes","dm","dm"),
-#'     text_key=c("id_col","custom_col","id_col","test_col"),
-#'     current=c("myID","AEcol","myID","dmCol")
+#'     domain = c("aes", "aes", "dm", "dm"),
+#'     text_key = c("id_col", "custom_col", "id_col", "test_col"),
+#'     current = c("myID", "AEcol", "myID", "dmCol")
 #' )
-#' 
-#' check <- safetyGraphics:::getChartStatus(chart=sample_chart, mapping=sample_mapping) 
-#' # check$status=TRUE
 #'
-#' # Add data spec to each chart.
-#' charts <- makeChartConfig() %>%
-#'     map(function(chart) {
-#'         chart$mapping <- chart$domain %>%
-#'             map_dfr(function(domain) {
-#'                 do.call(
-#'                     `::`,
-#'                     list(
-#'                         'safetyCharts',
-#'                         paste0('meta_', domain)
-#'                     )
-#'                 )
-#'             }) %>%
-#'             distinct(domain, col_key, current = standard_adam) %>%
-#'             filter(!is.na(current)) %>%
-#'             select(domain, text_key = col_key, current)
-#' 
-#'         chart$dataSpec <- chart$domain %>%
-#'             map(function(domain) {
-#'                 chart$mapping %>%
-#'                     filter(.data$domain == !!domain) %>%
-#'                     pull(text_key) %>%
-#'                     unique()
-#'             }) %>%
-#'             set_names(chart$domain)
-#' 
-#'         chart
-#'     })
+#' check <- safetyGraphics:::getChartStatus(
+#'     chart = sample_chart,
+#'     mapping = sample_mapping
+#' )
+#' # check$status = TRUE
 #'
-#' checks <- map(charts, ~getChartStatus(.x, .x$mapping))
-#' 
+#' # Add a data spec to each chart, then check them all.
+#' charts <- purrr::map(safetyGraphics::makeChartConfig(), function(chart) {
+#'     chart$mapping <- purrr::map_dfr(chart$domain, function(dom) {
+#'         getExportedValue("safetyCharts", paste0("meta_", dom))
+#'     }) %>%
+#'         dplyr::distinct(domain, col_key, current = standard_adam) %>%
+#'         dplyr::filter(!is.na(current)) %>%
+#'         dplyr::select(domain, text_key = col_key, current)
+#'
+#'     chart$dataSpec <- purrr::map(chart$domain, function(dom) {
+#'         chart$mapping %>%
+#'             dplyr::filter(domain == dom) %>%
+#'             dplyr::pull(text_key) %>%
+#'             unique()
+#'     }) %>%
+#'         rlang::set_names(chart$domain)
+#'
+#'     chart
+#' })
+#'
+#' checks <- purrr::map(charts, ~ safetyGraphics:::getChartStatus(.x, .x$mapping))
+#'
 #' @importFrom purrr imap map
 #' @importFrom rlang set_names
 #'

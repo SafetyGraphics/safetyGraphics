@@ -6,6 +6,7 @@
 #' @param domainData named list of data.frames to be loaded in to the app.
 #' @param mapping data.frame specifying the initial values for each data mapping. If no mapping is provided, the app will attempt to generate one via \code{detectStandard()}
 #' @param standards a list of information regarding data standards. Each list item should use the format returned by safetyGraphics::detectStandard.
+#' @param config named list of app configuration options as returned by \code{app_startup()}, passed through to the modules that need it.
 #'
 #' @importFrom shinyjs useShinyjs
 #' 

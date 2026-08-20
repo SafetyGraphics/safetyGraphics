@@ -12,6 +12,10 @@ homeTab(input, output, session, config)
 \item{output}{mod output}
 
 \item{session}{mod session}
+
+\item{config}{named list of app configuration options as returned by
+\code{app_startup()}. \code{homeTab()} uses the \code{homeTabPath} and \code{hexPath}
+elements.}
 }
 \description{
 Server for the filter module in datamods::filter_data_ui

@@ -2,6 +2,8 @@
 % Please edit documentation in R/safetyGraphics.R
 \docType{package}
 \name{SafetyGraphics}
+\alias{safetyGraphics}
+\alias{safetyGraphics-package}
 \alias{SafetyGraphics}
 \title{\code{safetyGraphics} package}
 \description{
@@ -11,5 +13,26 @@ Create Interactive Graphics Related to Clinical Trial Safety
 Learn more on
 \href{https://CRAN.R-project.org/package=safetyGraphics}{CRAN}
 or \href{https://github.com/SafetyGraphics/safetyGraphics}{GitHub}
+}
+\seealso{
+Useful links:
+\itemize{
+  \item \url{https://github.com/SafetyGraphics/safetyGraphics}
+  \item Report bugs at \url{https://github.com/SafetyGraphics/safetyGraphics/issues}
+}
+
+}
+\author{
+\strong{Maintainer}: Jeremy Wildfire \email{jwildfire@gmail.com}
+
+Authors:
+\itemize{
+  \item Becca Krouse
+  \item Preston Burns
+  \item Xiao Ni
+  \item James Buchanan
+  \item Susan Duke
+}
+
 }
 \keyword{internal}

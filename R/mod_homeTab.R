@@ -17,6 +17,9 @@ homeTabUI <- function(id) {
 #' @param input mod input
 #' @param output mod output
 #' @param session mod session
+#' @param config named list of app configuration options as returned by
+#'   \code{app_startup()}. `homeTab()` uses the `homeTabPath` and `hexPath`
+#'   elements.
 #' 
 #' @export
 
