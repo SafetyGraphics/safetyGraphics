@@ -3,6 +3,9 @@
 #' @param id module id
 #' @param chart chart metadata 
 #' 
+#' @return A `shiny::tabPanel()` for the chart, ready to be added to the
+#'   application's navbar.
+#' 
 #' @export 
 #' 
 
