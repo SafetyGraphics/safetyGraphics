@@ -9,6 +9,9 @@ settingsCodeUI(id)
 \arguments{
 \item{id}{module ID}
 }
+\value{
+The Shiny UI for the code settings panel.
+}
 \description{
 UI for settings tab providing code to re-start the app with current data/settings
 }

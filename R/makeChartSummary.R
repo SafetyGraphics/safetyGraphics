@@ -6,6 +6,9 @@
 #' @param showLinks boolean indicating whether to include links
 #' @param class character to include as class
 #' 
+#'
+#' @return A `shiny::div()` summarising the chart: its label, type, data domains,
+#'   status and, when `showLinks` is `TRUE`, its documentation links.
 #' @export
 
 makeChartSummary<- function(chart, status=NULL, showLinks=TRUE, class="chart-header"){

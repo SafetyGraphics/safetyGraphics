@@ -21,6 +21,9 @@ safetyGraphicsUI(id, meta, mapping, domainData, charts, standards, config)
 
 \item{config}{named list of app configuration options as returned by \code{app_startup()}, passed through to the modules that need it.}
 }
+\value{
+The Shiny UI for the whole application.
+}
 \description{
 UI for the core safetyGraphics app including Home, Mapping, Filter, Charts and Settings modules.
 }

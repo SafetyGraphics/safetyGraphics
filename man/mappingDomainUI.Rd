@@ -15,6 +15,9 @@ mappingDomainUI(id, meta, data, mapping = NULL)
 
 \item{mapping}{current data mapping}
 }
+\value{
+The Shiny UI for one data domain's mappings.
+}
 \description{
 UI that facilitates the mapping of a full data domain
 }

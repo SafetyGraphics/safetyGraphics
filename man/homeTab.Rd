@@ -17,6 +17,10 @@ homeTab(input, output, session, config)
 \code{app_startup()}. \code{homeTab()} uses the \code{homeTabPath} and \code{hexPath}
 elements.}
 }
+\value{
+No return value. Called for its side effect of rendering the home tab's
+text and hex sticker.
+}
 \description{
 Server for the filter module in datamods::filter_data_ui
 }

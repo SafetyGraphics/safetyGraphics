@@ -17,6 +17,10 @@ settingsMapping(input, output, session, metadata, mapping)
 
 \item{mapping}{reactive data frame representing the current metadata mapping. columns = "domain", "text_id" and "current"}
 }
+\value{
+No return value. Called for its side effect of rendering the mapping and
+metadata tables.
+}
 \description{
 Server for settings tab showing current mapping
 }

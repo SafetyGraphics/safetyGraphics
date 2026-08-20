@@ -8,6 +8,8 @@
 #' @param standards a list of information regarding data standards. Each list item should use the format returned by safetyGraphics::detectStandard.
 #' @param config named list of app configuration options as returned by \code{app_startup()}, passed through to the modules that need it.
 #'
+#'
+#' @return The Shiny UI for the whole application.
 #' @importFrom shinyjs useShinyjs
 #' 
 #' @export

@@ -46,6 +46,10 @@ safetyGraphicsApp(
 
 \item{runNow}{Should the shiny app object created be run directly? Helpful when writing  functions to dispatch to shinyapps, rsconnect, or shinyproxy.}
 }
+\value{
+A Shiny app object, invisibly to the caller when \code{runNow} is \code{TRUE}
+because the app is run before it is returned.
+}
 \description{
 Run the core safetyGraphics App
 }

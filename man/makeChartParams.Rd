@@ -13,6 +13,11 @@ makeChartParams(data, chart, mapping)
 
 \item{mapping}{data frame with current mapping}
 }
+\value{
+A named list of parameters for the chart, ready to pass to the chart's
+rendering function. For \code{htmlwidget} charts the list is the widget's
+parameter object, with \code{data} and JSON-encoded \code{settings} attached.
+}
 \description{
 Updates raw data and mapping for use with a specific chart
 }

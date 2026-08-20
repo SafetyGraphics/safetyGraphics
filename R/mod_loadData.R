@@ -3,6 +3,8 @@
 #' @param id module id
 #' @param domain character vector with domains to be loaded 
 #' 
+#'
+#' @return The data loader's Shiny UI for one domain.
 #' @export
 
 loadDataUI <- function(id, domain=NULL){ 
@@ -25,6 +27,8 @@ loadDataUI <- function(id, domain=NULL){
 #' @param output Shiny output object
 #' @param session Shiny session object
 #' 
+#'
+#' @return A `shiny::reactive()` returning the data frame imported for this domain.
 #' @export
 
 loadData <- function(input, output, session, domain) {

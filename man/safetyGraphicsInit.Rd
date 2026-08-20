@@ -17,6 +17,10 @@ safetyGraphicsInit(
 
 \item{maxFileSize}{maximum file size in MB allowed for file upload}
 }
+\value{
+No return value. Called for its side effect of running the initialisation
+app, which in turn launches the main application.
+}
 \description{
 App to select charts, load data and then initialize the core safetyGraphics app
 }

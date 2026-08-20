@@ -15,6 +15,10 @@ settingsData(input, output, session, domains)
 
 \item{domains}{named list of the data.frames for each domain}
 }
+\value{
+No return value. Called for its side effect of rendering a preview table
+for each data domain.
+}
 \description{
 Server for settings tab showing current data
 }

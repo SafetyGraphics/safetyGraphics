@@ -33,6 +33,9 @@ chartsNavUI <- function(id, chart) {
 #' @param data named list of current data sets (Reactive).
 #' @param mapping tibble capturing the current data mappings (Reactive).
 #' 
+#'
+#' @return No return value. Called for its side effect of starting the chart tab
+#'   module for this navbar entry.
 #' @export 
 #' 
 

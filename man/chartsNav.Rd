@@ -19,6 +19,10 @@ chartsNav(input, output, session, chart, data, mapping)
 
 \item{mapping}{tibble capturing the current data mappings (Reactive).}
 }
+\value{
+No return value. Called for its side effect of starting the chart tab
+module for this navbar entry.
+}
 \description{
 Server for  a navbar tab
 }

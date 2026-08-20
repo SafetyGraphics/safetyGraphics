@@ -27,7 +27,7 @@ This is the first release since v2.1.1 and is the release that returns safetyGra
 - The `getChartStatus()` example has been fixed. It called `map()`, `distinct()`, `filter()` and others without qualifying them, so it failed whenever it was run outside an interactive session with the tidyverse attached.
 - `NAMESPACE` regenerated. The checked-in copy had drifted from the roxygen comments: it imported `set_names` from `purrr` rather than `rlang`, and `map_lgl` rather than `imap`.
 - Ten external links in the Technical FAQ vignette updated. Nine now point at the addresses they were redirecting to; the tenth, a d-wise article that no longer exists, points at its Internet Archive snapshot so the citation still resolves to what was cited.
-- `chartsNavUI()` now documents its return value. It was the only function added since the 2.1.1 CRAN release without one; the 32 remaining undocumented return values all shipped in 2.1.1 and are left for a separate pass.
+- Every exported function now documents its return value. CRAN asks for this on new submissions, and an archived package is reviewed as one; 32 exported functions had no `\value` section, including everything in the module layer.
 
 # safetyGraphics v2.1.1
 

@@ -3,6 +3,9 @@
 #' @param id module id
 #' @param chart list containing chart specifications like those returned by \link{makeChartConfig}. 
 #' 
+#'
+#' @return A list of two Shiny UI elements: the chart header and the chart
+#'   container.
 #' @importFrom stringr str_to_title
 #' @importFrom purrr map2
 #' 
@@ -26,6 +29,9 @@ chartsTabUI <- function(id, chart){
 #' @param mapping tibble capturing the current data mappings (Reactive).
 #' @param status chart status (Reactive)
 #' 
+#'
+#' @return No return value. Called for its side effect of rendering the chart and
+#'   wiring up its export handlers.
 #' @export
 
 chartsTab <- function(input, output, session, chart, data, mapping, status){  

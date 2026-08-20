@@ -5,6 +5,8 @@
 #' @param data data file for the domain
 #' @param mapping current data mapping
 #' 
+#'
+#' @return The Shiny UI for one data domain's mappings.
 #' @export
 
 mappingDomainUI <- function(id, meta, data, mapping=NULL){

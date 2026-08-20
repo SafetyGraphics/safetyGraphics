@@ -11,6 +11,10 @@ chartsTabUI(id, chart)
 
 \item{chart}{list containing chart specifications like those returned by \link{makeChartConfig}.}
 }
+\value{
+A list of two Shiny UI elements: the chart header and the chart
+container.
+}
 \description{
 UI for chart module, designed to be re-used for each chart generated.
 }

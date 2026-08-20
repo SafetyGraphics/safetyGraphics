@@ -12,6 +12,9 @@
 #' @param filterDomain domain used for the data/filter tab. Demographics ("`dm`") is used by default. Using a domain that is not one record per participant is not recommended. 
 #' @param config named list of app configuration options as returned by \code{app_startup()}, passed through to the modules that need it.
 #' 
+#'
+#' @return No return value. Called for its side effect of starting the application's
+#'   home, mapping, filter, chart and settings modules.
 #' @import shiny
 #' @import dplyr
 #' @importFrom purrr map

@@ -5,6 +5,10 @@
 #' @param chart list containing chart specifications
 #' @param mapping data frame with current mapping
 #' 
+#'
+#' @return A named list of parameters for the chart, ready to pass to the chart's
+#'   rendering function. For `htmlwidget` charts the list is the widget's
+#'   parameter object, with `data` and JSON-encoded `settings` attached.
 #' @export
 
 makeChartParams <- function(data, chart, mapping){

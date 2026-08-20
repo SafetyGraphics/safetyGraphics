@@ -3,6 +3,8 @@
 #' @param id module id
 #' @param charts list containing chart specifications like those returned by \link{makeChartConfig}. 
 #' 
+#'
+#' @return The chart loader's Shiny UI.
 #' @importFrom purrr keep
 #' @importFrom sortable bucket_list add_rank_list
 #' 
@@ -27,6 +29,8 @@ loadChartsUI <- function(id, charts=makeChartConfig()){
 #' @param session Shiny session object
 #' @param charts list containing chart specifications like those returned by \link{makeChartConfig}. 
 #' 
+#'
+#' @return A `shiny::reactive()` returning the list of charts the user has selected.
 #' @export
 
 loadCharts <- function(input, output, session, charts=makeChartConfig()) {

@@ -15,6 +15,9 @@ loadCharts(input, output, session, charts = makeChartConfig())
 
 \item{charts}{list containing chart specifications like those returned by \link{makeChartConfig}.}
 }
+\value{
+A \code{shiny::reactive()} returning the list of charts the user has selected.
+}
 \description{
 Server for the chart loading module used in safetyGraphicsInit()
 }

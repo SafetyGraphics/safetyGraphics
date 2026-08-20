@@ -9,6 +9,9 @@ filterTabUI(id)
 \arguments{
 \item{id}{module id}
 }
+\value{
+The filter module's Shiny UI.
+}
 \description{
 UI for the filter module in datamods::filter_data_ui
 }

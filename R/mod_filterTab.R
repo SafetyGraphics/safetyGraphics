@@ -2,6 +2,8 @@
 #'
 #' @param id module id
 #' 
+#'
+#' @return The filter module's Shiny UI.
 #' @import datamods
 #' @importFrom shiny dataTableOutput
 #' 

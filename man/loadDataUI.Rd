@@ -11,6 +11,9 @@ loadDataUI(id, domain = NULL)
 
 \item{domain}{character vector with domains to be loaded}
 }
+\value{
+The data loader's Shiny UI for one domain.
+}
 \description{
 UI for the data loading module used in safetyGraphicsInit()
 }

@@ -11,6 +11,9 @@ loadChartsUI(id, charts = makeChartConfig())
 
 \item{charts}{list containing chart specifications like those returned by \link{makeChartConfig}.}
 }
+\value{
+The chart loader's Shiny UI.
+}
 \description{
 UI for the chart loading module used in safetyGraphicsInit()
 }

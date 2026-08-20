@@ -13,6 +13,11 @@ generateMappingList(settingsDF, domain = NULL, pull = FALSE)
 
 \item{pull}{call pull() the value for each parameter - needed for testing only. default: FALSE}
 }
+\value{
+A named list of data mappings. When \code{domain} names a single domain the
+list holds that domain's mappings; otherwise it is a list of such lists,
+one per domain.
+}
 \description{
 Convert mapping data.frame to a list
 }

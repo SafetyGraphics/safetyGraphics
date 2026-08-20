@@ -13,6 +13,8 @@ The version is 2.2.0. The last version on CRAN was 2.1.1, so the version had to 
 
 `R CMD check --as-cran` reports "New submission" and "Package was archived on CRAN" in the incoming feasibility check. Both are expected for the resubmission of an archived package, and the reason for the archival is resolved as described above.
 
+The package has an optional patient profile tab backed by 'safetyProfile', which is not on CRAN and never has been. It is therefore declared in no DESCRIPTION field: declaring it in Suggests would make the package uncheckable, and there is no repository to name in Additional_repositories. It is reached only through getExportedValue() behind a namespace-loaded guard, so safetyGraphics installs, checks and runs without it; the tab is simply absent. The manual points users at the GitHub repository for anyone who wants it. Please let me know if you would prefer this handled differently.
+
 One URL in the Technical FAQ vignette is reported as possibly invalid:
 
 * https://www.hhs.gov/ohrp/sites/default/files/report-privacy-and-health-10-31-19.pdf returns 403 Forbidden. The server rejects automated requests, including from a client sending a full browser user-agent; the link is not dead. The other URLs previously flagged as moved have been updated to their current addresses.
