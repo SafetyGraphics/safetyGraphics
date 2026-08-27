@@ -4,6 +4,10 @@
 #' @param domain mapping domain to return (returns all domains as a named list by default) 
 #' @param pull call pull() the value for each parameter - needed for testing only. default: FALSE
 #' 
+#'
+#' @return A named list of data mappings. When `domain` names a single domain the
+#'   list holds that domain's mappings; otherwise it is a list of such lists,
+#'   one per domain.
 #' @importFrom stringr str_split 
 #' @export
 

@@ -20,6 +20,10 @@ makeChartSummary(
 
 \item{class}{character to include as class}
 }
+\value{
+A \code{shiny::div()} summarising the chart: its label, type, data domains,
+status and, when \code{showLinks} is \code{TRUE}, its documentation links.
+}
 \description{
 makes a nicely formatted html summary for a chart object
 }

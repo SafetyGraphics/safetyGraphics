@@ -9,6 +9,9 @@ settingsChartsUI(id)
 \arguments{
 \item{id}{module id}
 }
+\value{
+The Shiny UI for the chart settings panel.
+}
 \description{
 UI for settings tab showing details for the charts loaded in the app
 }

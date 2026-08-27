@@ -2,6 +2,8 @@
 #' 
 #' @param id module id
 #' 
+#'
+#' @return The Shiny UI for the mapping settings panel.
 #' @import rclipboard
 #' 
 #' @export
@@ -26,6 +28,9 @@ settingsMappingUI <- function(id){
 #' @param metadata Data mapping metadata used for initial loading of app
 #' @param mapping reactive data frame representing the current metadata mapping. columns = "domain", "text_id" and "current"
 #'
+#'
+#' @return No return value. Called for its side effect of rendering the mapping and
+#'   metadata tables.
 #' @import rclipboard
 #' @import yaml
 #' 

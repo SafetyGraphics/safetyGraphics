@@ -2,6 +2,8 @@
 #'
 #' @param id module id
 #' 
+#'
+#' @return The Shiny UI for the chart settings panel.
 #' @export
 
 settingsChartsUI <- function(id){
@@ -37,6 +39,9 @@ settingsChartsUI <- function(id){
 #' @param session Shiny session object
 #' @param charts list data frame summarizing the charts
 #' 
+#'
+#' @return No return value. Called for its side effect of rendering the chart
+#'   configuration as YAML.
 #' @import dplyr
 #' 
 #' @export

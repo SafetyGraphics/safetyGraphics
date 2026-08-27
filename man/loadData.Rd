@@ -15,6 +15,9 @@ loadData(input, output, session, domain)
 
 \item{domain}{data domain to be loaded}
 }
+\value{
+A \code{shiny::reactive()} returning the data frame imported for this domain.
+}
 \description{
 Server for the data loading module used in safetyGraphicsInit()
 }

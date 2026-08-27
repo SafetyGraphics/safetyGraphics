@@ -4,6 +4,9 @@
 #' @param delayTime time (in ms) between drawing app UI and starting server. Default set to 1000 (1 second), but could need to be higher on slow machine. 
 #' @param maxFileSize maximum file size in MB allowed for file upload
 #' 
+#'
+#' @return No return value. Called for its side effect of running the initialisation
+#'   app, which in turn launches the main application.
 #' @import shiny
 #' @importFrom shinyjs hidden hide show delay disabled disable enable
 #' 

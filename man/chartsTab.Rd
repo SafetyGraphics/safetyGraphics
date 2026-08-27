@@ -21,6 +21,10 @@ chartsTab(input, output, session, chart, data, mapping, status)
 
 \item{status}{chart status (Reactive)}
 }
+\value{
+No return value. Called for its side effect of rendering the chart and
+wiring up its export handlers.
+}
 \description{
 Server for chart module, designed to be re-used for each chart generated.
 }

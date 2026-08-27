@@ -4,6 +4,8 @@
 #' 
 #' @importFrom DT renderDT
 
+#'
+#' @return The Shiny UI for the data settings panel.
 #' @export
 
 settingsDataUI <- function(id){
@@ -26,6 +28,9 @@ settingsDataUI <- function(id){
 #' @param session Shiny session object
 #' @param domains named list of the data.frames for each domain
 #' 
+#'
+#' @return No return value. Called for its side effect of rendering a preview table
+#'   for each data domain.
 #' @export
 
 settingsData <- function(input, output, session, domains){

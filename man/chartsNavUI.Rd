@@ -11,6 +11,10 @@ chartsNavUI(id, chart)
 
 \item{chart}{chart metadata}
 }
+\value{
+A \code{shiny::tabPanel()} for the chart, ready to be added to the
+application's navbar.
+}
 \description{
 Adds a navbar tab that initializes the Chart Module UI
 }

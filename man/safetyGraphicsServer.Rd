@@ -32,6 +32,12 @@ safetyGraphicsServer(
 \item{charts}{list of charts to include in the app}
 
 \item{filterDomain}{domain used for the data/filter tab. Demographics ("\code{dm}") is used by default. Using a domain that is not one record per participant is not recommended.}
+
+\item{config}{named list of app configuration options as returned by \code{app_startup()}, passed through to the modules that need it.}
+}
+\value{
+No return value. Called for its side effect of starting the application's
+home, mapping, filter, chart and settings modules.
 }
 \description{
 This function returns a server function suitable for use in shiny::runApp()

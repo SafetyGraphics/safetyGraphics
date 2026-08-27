@@ -18,6 +18,11 @@ safetyGraphicsUI(id, meta, mapping, domainData, charts, standards, config)
 \item{charts}{list of charts in the format produced by safetyGraphics::makeChartConfig()}
 
 \item{standards}{a list of information regarding data standards. Each list item should use the format returned by safetyGraphics::detectStandard.}
+
+\item{config}{named list of app configuration options as returned by \code{app_startup()}, passed through to the modules that need it.}
+}
+\value{
+The Shiny UI for the whole application.
 }
 \description{
 UI for the core safetyGraphics app including Home, Mapping, Filter, Charts and Settings modules.

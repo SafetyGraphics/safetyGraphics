@@ -9,6 +9,9 @@ settingsTabUI(id)
 \arguments{
 \item{id}{module ID}
 }
+\value{
+A \code{shiny::tabsetPanel()} containing the four settings panels.
+}
 \description{
 UI for the settings tab
 }

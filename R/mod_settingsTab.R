@@ -2,6 +2,8 @@
 #'
 #' @param id module ID
 #'  
+#'
+#' @return A `shiny::tabsetPanel()` containing the four settings panels.
 #' @export
 
 settingsTabUI <- function(id){
@@ -26,6 +28,9 @@ settingsTabUI <- function(id){
 #' @param mapping mapping
 #' @param charts charts
 #' 
+#'
+#' @return No return value. Called for its side effect of starting the mapping,
+#'   data, chart and code settings modules.
 #' @export
 
 settingsTab <- function(input, output, session, domains, metadata, mapping, charts){

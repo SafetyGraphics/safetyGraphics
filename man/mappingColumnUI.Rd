@@ -15,6 +15,9 @@ mappingColumnUI(id, meta, data, mapping = NULL)
 
 \item{mapping}{current data mapping for the column (and related fields)}
 }
+\value{
+The Shiny UI for a single column mapping.
+}
 \description{
 UI that facilitates the mapping of a column data (and any associated fields)
 }

@@ -5,6 +5,8 @@
 #' @param data current data file for the domain
 #' @param mapping current data mapping for the column (and related fields)
 
+#'
+#' @return The Shiny UI for a single column mapping.
 #' @export
 
 mappingColumnUI <- function(id, meta, data, mapping=NULL){  

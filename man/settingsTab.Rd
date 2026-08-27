@@ -21,6 +21,10 @@ settingsTab(input, output, session, domains, metadata, mapping, charts)
 
 \item{charts}{charts}
 }
+\value{
+No return value. Called for its side effect of starting the mapping,
+data, chart and code settings modules.
+}
 \description{
 Server for the setting page
 }

@@ -9,6 +9,9 @@ settingsMappingUI(id)
 \arguments{
 \item{id}{module id}
 }
+\value{
+The Shiny UI for the mapping settings panel.
+}
 \description{
 UI for settings tab showing current mapping
 }

@@ -2,6 +2,8 @@
 #' 
 #' @param id module ID
 #'  
+#'
+#' @return The Shiny UI for the code settings panel.
 #' @export
 
 settingsCodeUI <- function(id){
@@ -101,6 +103,9 @@ settingsCodeUI <- function(id){
 #' @param charts charts
 #' @param domainData data list
 #' 
+#'
+#' @return No return value. Called for its side effect of rendering the restart code
+#'   and registering the app download handler.
 #' @importFrom utils zip
 #' 
 #' @export

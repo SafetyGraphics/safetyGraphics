@@ -9,6 +9,9 @@ homeTabUI(id)
 \arguments{
 \item{id}{module id}
 }
+\value{
+A \code{shiny::fluidRow()} containing the home tab's layout.
+}
 \description{
 UI for the home module
 }

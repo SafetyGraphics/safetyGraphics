@@ -2,13 +2,23 @@
 % Please edit documentation in R/mod_profileTab.R
 \name{profileTabUI}
 \alias{profileTabUI}
-\title{UI for the profile module in safetyProfile::profile_ui}
+\title{UI for the optional patient profile module}
 \usage{
 profileTabUI(id)
 }
 \arguments{
 \item{id}{module id}
 }
+\value{
+The profile module UI when \code{safetyProfile} is available, otherwise
+\code{NULL}.
+}
 \description{
-UI for the profile module in safetyProfile::profile_ui
+Renders the UI for the patient profile module supplied by the \code{safetyProfile}
+package. \code{safetyProfile} is an optional add-on that is not distributed on
+CRAN; when its namespace is not loaded, this function returns \code{NULL} and the
+profile tab is simply absent from the application.
+
+Install it with \code{remotes::install_github("SafetyGraphics/safetyProfile")},
+then load it with \code{library(safetyProfile)} before starting the app.
 }

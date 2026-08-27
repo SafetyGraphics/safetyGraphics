@@ -2,6 +2,8 @@
 #'
 #' @param id module id
 #' 
+#'
+#' @return A `shiny::fluidRow()` containing the home tab's layout.
 #' @export
 
 homeTabUI <- function(id) {
@@ -17,7 +19,13 @@ homeTabUI <- function(id) {
 #' @param input mod input
 #' @param output mod output
 #' @param session mod session
+#' @param config named list of app configuration options as returned by
+#'   \code{app_startup()}. `homeTab()` uses the `homeTabPath` and `hexPath`
+#'   elements.
 #' 
+#'
+#' @return No return value. Called for its side effect of rendering the home tab's
+#'   text and hex sticker.
 #' @export
 
 homeTab <- function(input, output, session, config) {

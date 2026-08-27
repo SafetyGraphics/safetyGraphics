@@ -19,6 +19,10 @@ settingsCode(input, output, session, mapping, charts, domainData)
 
 \item{domainData}{data list}
 }
+\value{
+No return value. Called for its side effect of rendering the restart code
+and registering the app download handler.
+}
 \description{
 Server for settings tab providing code to re-start the app with current data/settings
 }

@@ -13,6 +13,9 @@
 #' @param launchBrowser boolean indicating whether to launch the app in a browser. default is false
 #' @param runNow Should the shiny app object created be run directly? Helpful when writing  functions to dispatch to shinyapps, rsconnect, or shinyproxy.
 #'
+#'
+#' @return A Shiny app object, invisibly to the caller when `runNow` is `TRUE`
+#'   because the app is run before it is returned.
 #' @import shiny
 #' @import safetyData
 #' 

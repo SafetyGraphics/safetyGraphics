@@ -15,6 +15,10 @@ settingsCharts(input, output, session, charts)
 
 \item{charts}{list data frame summarizing the charts}
 }
+\value{
+No return value. Called for its side effect of rendering the chart
+configuration as YAML.
+}
 \description{
 Server for settings tab showing details for the charts loaded in the app
 }

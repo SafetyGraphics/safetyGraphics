@@ -9,6 +9,9 @@ settingsDataUI(id)
 \arguments{
 \item{id}{module id}
 }
+\value{
+The Shiny UI for the data settings panel.
+}
 \description{
 UI for settings tab showing current data
 }
